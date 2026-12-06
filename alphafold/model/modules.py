@@ -2070,10 +2070,14 @@ class EmbeddingsAndEvoformer(hk.Module):
           [
               aatype_one_hot,
               jnp.reshape(
-                  ret['torsion_angles_sin_cos'], [num_templ, num_res, 14]
+                  ret['torsion_angles_sin_cos']
+                  * ret['torsion_angles_mask'][..., None],
+                  [num_templ, num_res, 14],
               ),
               jnp.reshape(
-                  ret['alt_torsion_angles_sin_cos'], [num_templ, num_res, 14]
+                  ret['alt_torsion_angles_sin_cos']
+                  * ret['torsion_angles_mask'][..., None],
+                  [num_templ, num_res, 14],
               ),
               ret['torsion_angles_mask'],
           ],
