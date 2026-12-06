@@ -228,7 +228,7 @@ def predicted_tm_score(
   # E_distances tm(distance).
   predicted_tm_term = np.sum(probs * tm_per_bin, axis=-1)
 
-  pair_mask = np.ones(shape=(num_res, num_res), dtype=bool)
+  pair_mask = np.ones(shape=predicted_tm_term.shape, dtype=bool)
   if interface:
     pair_mask *= asym_id[:, None] != asym_id[None, :]
 
