@@ -1024,7 +1024,7 @@ class SingleTemplateEmbedding(hk.Module):
           atom_pos, template_all_atom_mask, template_aatype
       )
       points = rigid.translation
-      rigid_vec = rigid[:, None].inverse().apply_to_point(points)
+      rigid_vec = rigid[:, None].apply_inverse_to_point(points)
       unit_vector = rigid_vec.normalized()
       unit_vector = [unit_vector.x, unit_vector.y, unit_vector.z]
 
