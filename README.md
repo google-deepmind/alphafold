@@ -824,3 +824,7 @@ reference to the following:
     restrictions and made fully and freely available for both non-commercial and
     commercial use under
     [CC0 1.0 Universal (CC0 1.0) Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).
+
+## Related MCP resources
+
+- [UniProt Protein Biology MCP](https://mcpstamp.com/free-servers/uniprot-protein-biology-mcp/) gives AI research clients zero-key access to UniProt protein sequences, annotations, and functional metadata.
