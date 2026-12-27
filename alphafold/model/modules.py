@@ -2186,6 +2186,8 @@ class SingleTemplateEmbedding(hk.Module):
         batch['template_pseudo_beta'], **self.config.dgram_features
     )
     template_dgram = template_dgram.astype(dtype)
+    # A backbone can be present even when its pseudo-beta is missing.
+    template_dgram *= template_mask_2d[..., None]
 
     to_concat = [template_dgram, template_mask_2d[:, :, None]]
 
