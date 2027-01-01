@@ -34,7 +34,9 @@ def tmpdir_manager(base_dir: Optional[str] = None):
 @contextlib.contextmanager
 def timing(msg: str):
   logging.info('Started %s', msg)
-  tic = time.time()
-  yield
-  toc = time.time()
-  logging.info('Finished %s in %.3f seconds', msg, toc - tic)
+  tic = time.perf_counter()
+  try:
+    yield
+  finally:
+    toc = time.perf_counter()
+    logging.info('Finished %s in %.3f seconds', msg, toc - tic)
