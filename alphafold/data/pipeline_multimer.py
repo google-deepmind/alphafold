@@ -226,8 +226,7 @@ class DataPipeline:
     """Runs the monomer pipeline on a single chain."""
     chain_fasta_str = f'>chain_{chain_id}\n{sequence}\n'
     chain_msa_output_dir = os.path.join(msa_output_dir, chain_id)
-    if not os.path.exists(chain_msa_output_dir):
-      os.makedirs(chain_msa_output_dir)
+    os.makedirs(chain_msa_output_dir, exist_ok=True)
     with temp_fasta_file(chain_fasta_str) as chain_fasta_path:
       logging.info(
           'Running monomer pipeline on chain %s: %s', chain_id, description
