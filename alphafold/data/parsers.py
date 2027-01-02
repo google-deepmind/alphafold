@@ -581,7 +581,8 @@ def _parse_hmmsearch_description(description: str) -> HitMetadata:
   # Example 1: >4pqx_A/2-217 [subseq from] mol:protein length:217  Free text
   # Example 2: >5g3r_A/1-55 [subseq from] mol:protein length:352
   match = re.match(
-      r'^>?([a-z0-9]+)_(\w+)/([0-9]+)-([0-9]+).*protein length:([0-9]+) *(.*)$',
+      r'^>?((?i:pdb_)[a-zA-Z0-9]{8}|[a-z0-9]+)_(\w+)/([0-9]+)-([0-9]+)'
+      r'.*protein length:([0-9]+) *(.*)$',
       description.strip(),
   )
 
