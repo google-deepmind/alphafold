@@ -209,8 +209,8 @@ def main(argv):
   # Path to a file mapping obsolete PDB IDs to their replacements.
   obsolete_pdbs_path = os.path.join(FLAGS.data_dir, 'pdb_mmcif', 'obsolete.dat')
 
-  alphafold_path = pathlib.Path(__file__).parent.parent
-  data_dir_path = pathlib.Path(FLAGS.data_dir)
+  alphafold_path = pathlib.Path(__file__).resolve().parent.parent
+  data_dir_path = pathlib.Path(FLAGS.data_dir).resolve()
   if alphafold_path == data_dir_path or alphafold_path in data_dir_path.parents:
     raise app.UsageError(
         f'The download directory {FLAGS.data_dir} should not be a subdirectory '
